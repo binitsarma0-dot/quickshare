@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickShare — Instant File Sharing via QR Code</title>
+  <meta name="description" content="Upload any file and instantly share it with a QR code. Anyone scanning the code gets the file downloaded automatically.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="url(#logoGrad)"/>
+          <path d="M12 20L18 26L28 14" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+        </svg>
+        <h1>QuickShare</h1>
+      </div>
+      <p class="tagline">Upload. Scan. Download. Instantly.</p>
+    </header>
+
+    <!-- Upload Section -->
+    <main>
+      <section id="upload-section" class="card upload-card">
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-zone-content">
+            <div class="upload-icon-wrapper">
+              <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 42V16M32 16L22 26M32 16L42 26" stroke="url(#upGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 38V48C10 50.2091 11.7909 52 14 52H50C52.2091 52 54 50.2091 54 48V38" stroke="url(#upGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="upGrad" x1="10" y1="16" x2="54" y2="52"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h2>Drop your file here</h2>
+            <p>or <span class="browse-link">browse</span> to choose a file</p>
+            <p class="size-hint">Maximum file size: 500 MB</p>
+          </div>
+          <input type="file" id="file-input" hidden>
+        </div>
+
+        <!-- Progress bar (hidden by default) -->
+        <div id="progress-container" class="progress-container hidden">
+          <div class="file-info-bar">
+            <span id="file-name-progress" class="file-name-text"></span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <p id="progress-status" class="progress-status">Uploading...</p>
+        </div>
+      </section>
+
+      <!-- Result Section (hidden by default) -->
+      <section id="result-section" class="card result-card hidden">
+        <div class="result-header">
+          <div class="success-badge">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>File Shared Successfully!</h2>
+        </div>
+
+        <div class="result-body">
+          <div class="qr-container">
+            <div class="qr-glow"></div>
+            <img id="qr-code" src="" alt="QR Code for file download">
+            <p class="qr-hint">Scan with any QR scanner or Google Lens</p>
+          </div>
+
+          <div class="file-details">
+            <div class="detail-row">
+              <span class="detail-label">File</span>
+              <span id="result-filename" class="detail-value"></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Size</span>
+              <span id="result-size" class="detail-value"></span>
+            </div>
+            <div class="link-box">
+              <input type="text" id="download-link" readonly>
+              <button id="copy-btn" class="btn-copy" title="Copy link">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="upload-another" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px;margin-right:8px"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          Share Another File
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with ⚡ QuickShare — Share files instantly</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
